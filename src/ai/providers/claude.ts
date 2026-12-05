@@ -188,10 +188,10 @@ export class ClaudeProvider implements AIProvider {
 
 			// Return current available models (from API docs)
 			const models = [
-				'claude-fable-5-1',
+				'claude-fable-5-2',
 				'claude-opus-5-5',
 				'claude-sonnet-5-5',
-				'claude-haiku-4-5-20251001'
+				'claude-haiku-5-5'
 			];
 
 			this.cachedModels = models;
@@ -249,5 +249,6 @@ export function modelAcceptsTemperature(model: string): boolean {
 		&& !model.startsWith('claude-opus-5')
 		&& !model.startsWith('claude-opus-4-7')
 		&& !model.startsWith('claude-opus-4-8')
-		&& !model.startsWith('claude-sonnet-5');
+		&& !model.startsWith('claude-sonnet-5')
+		&& !model.startsWith('claude-haiku-5');
 }

@@ -107,11 +107,11 @@ The cloud model picker on this development branch includes:
 
 | Provider | Models, in picker order |
 | --- | --- |
-| Anthropic | Claude Fable 5.1, Opus 5.5, Sonnet 5.5, Haiku 4.5 |
-| OpenAI | GPT-6 Astra, GPT-6 Sol, GPT-6 Luna |
-| Google | Gemini 3.8 Flash, 3.5 Flash-Lite |
+| Anthropic | Claude Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5 |
+| OpenAI | GPT-6.2 Astra, GPT-6.2 Sol, GPT-6 Luna |
+| Google | Gemini 4 Carbon, 4 Neon, 4 Hydrogen, 3.8 Flash, 3.5 Flash-Lite |
 
-Model access depends on your provider account. The Claude connection test uses Haiku to check credentials; it does not verify access to every Claude model. [Claude Fable 5.1 requires 30-day provider retention](https://platform.claude.com/docs/en/models/fable-5-1/overview); zero data retention requires Anthropic authorization. Nova sends requests directly to your chosen provider.
+Model access depends on your provider account. The Claude connection test uses Haiku to check credentials; it does not verify access to every Claude model. [Claude Fable 5.2 requires 30-day provider retention](https://platform.claude.com/docs/en/models/fable-5-2/overview); zero data retention requires Anthropic authorization. Gemini 4 Carbon is available only on Google's paid API tier. Nova sends requests directly to your chosen provider.
 
 For OpenAI-compatible endpoints, enter the API root exactly as the provider expects, such as `http://localhost:1234/v1` or `https://example.com/api/v1`. Nova appends `/models` and `/chat/completions`; it does not guess or add `/v1` for you. API keys are optional for endpoints that do not require authentication.
 

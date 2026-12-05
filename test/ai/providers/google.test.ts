@@ -33,12 +33,15 @@ describe('GoogleProvider', () => {
 		});
 
 		await expect(provider.getAvailableModels()).resolves.toEqual([
+			'gemini-4-carbon',
+			'gemini-4-neon',
+			'gemini-4-hydrogen',
 			'gemini-3.8-flash',
 			'gemini-3.5-flash-lite',
 		]);
 	});
 
-	test.each(['gemini-3.8-flash', 'gemini-3.5-flash-lite'])(
+	test.each(['gemini-4-carbon', 'gemini-4-neon', 'gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3.5-flash-lite'])(
 		'sends %s requests without temperature and preserves explicit output limits',
 		async model => {
 			(requestUrl as jest.Mock).mockResolvedValue({
@@ -79,6 +82,20 @@ describe('GoogleProvider', () => {
 			expect(JSON.parse(request.body).generationConfig).toEqual({ maxOutputTokens: 4000 });
 		}
 	);
+
+	test('falls back to Gemini 3.5 Flash-Lite when no model is configured', async () => {
+		provider.updateConfig({ apiKey: 'test-api-key' });
+		(requestUrl as jest.Mock).mockResolvedValue({
+			status: 200,
+			json: { candidates: [{ content: { parts: [{ text: 'Answer.' }] } }] }
+		});
+
+		await expect(provider.generateText('Summarize this note.', { temperature: 0.2 })).resolves.toBe('Answer.');
+
+		const request = (requestUrl as jest.Mock).mock.calls[0][0];
+		expect(request.url).toContain('/models/gemini-3.5-flash-lite:generateContent');
+		expect(JSON.parse(request.body).generationConfig).toEqual({ maxOutputTokens: 4000 });
+	});
 
 	test.each(['gemini-2.5-flash', 'gemini-3.5-flash', 'gemini-3-flash-preview'])(
 		'preserves temperature settings for %s',

@@ -117,6 +117,8 @@ describe('OpenAIProvider Modernization', () => {
     });
 
 	test.each([
+		'gpt-6.2-astra',
+		'gpt-6.2-sol',
 		'gpt-6-astra',
 		'gpt-6-sol',
 		'gpt-6-luna',
@@ -151,8 +153,8 @@ describe('OpenAIProvider Modernization', () => {
         });
 
         await expect(provider.getAvailableModels()).resolves.toEqual([
-			'gpt-6-astra',
-			'gpt-6-sol',
+			'gpt-6.2-astra',
+			'gpt-6.2-sol',
 			'gpt-6-luna'
         ]);
     });

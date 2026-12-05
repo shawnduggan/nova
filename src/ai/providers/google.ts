@@ -63,7 +63,7 @@ export class GoogleProvider implements AIProvider {
 		}
 
 		// Use a newer model by default if no model is specified
-		const model = options?.model || this.config.model || 'gemini-2.5-flash';
+		const model = options?.model || this.config.model || 'gemini-3.5-flash-lite';
 		const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${this.config.apiKey}`;
 
 		interface GoogleRequestBody {
@@ -85,7 +85,10 @@ export class GoogleProvider implements AIProvider {
 		};
 
 		// New Gemini models use their default sampling configuration.
-		if (model !== 'gemini-3.8-flash' && model !== 'gemini-3.5-flash-lite') {
+		const usesDefaultSampling = model.startsWith('gemini-4-')
+			|| model === 'gemini-3.8-flash'
+			|| model === 'gemini-3.5-flash-lite';
+		if (!usesDefaultSampling) {
 			requestBody.generationConfig.temperature = options?.temperature || this.generalSettings.defaultTemperature;
 		}
 
@@ -240,6 +243,9 @@ export class GoogleProvider implements AIProvider {
 			
 			// Return hardcoded current models
 			const models = [
+				'gemini-4-carbon',
+				'gemini-4-neon',
+				'gemini-4-hydrogen',
 				'gemini-3.8-flash',
 				'gemini-3.5-flash-lite',
 			];

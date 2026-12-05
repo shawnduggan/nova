@@ -57,12 +57,16 @@ function createSettingsWithOllama(ollama: NovaSettings['aiProviders']['ollama'])
 
 describe('AI model registry', () => {
 	test.each([
-		['claude', 'claude-fable-5-1', 1000000, 128000],
+		['claude', 'claude-fable-5-2', 1000000, 128000],
 		['claude', 'claude-opus-5-5', 1000000, 128000],
 		['claude', 'claude-sonnet-5-5', 1000000, 128000],
-		['openai', 'gpt-6-sol', 1050000, 128000],
+		['claude', 'claude-haiku-5-5', 1000000, 128000],
+		['openai', 'gpt-6.2-astra', 1050000, 128000],
+		['openai', 'gpt-6.2-sol', 1050000, 128000],
 		['openai', 'gpt-6-luna', 1050000, 128000],
-		['openai', 'gpt-6-astra', 1050000, 128000],
+		['google', 'gemini-4-carbon', 1048576, 65536],
+		['google', 'gemini-4-neon', 1048576, 65536],
+		['google', 'gemini-4-hydrogen', 1048576, 65536],
 		['google', 'gemini-3.8-flash', 1048576, 65536],
 		['google', 'gemini-3.5-flash-lite', 1048576, 65536]
 	])('registers %s model %s with its limits', (provider, model, context, output) => {
@@ -72,6 +76,10 @@ describe('AI model registry', () => {
 	});
 
 	test.each([
+		['claude', 'claude-fable-5-1'],
+		['claude', 'claude-haiku-4-5'],
+		['openai', 'gpt-6-astra'],
+		['openai', 'gpt-6-sol'],
 		['claude', 'claude-opus-5'],
 		['claude', 'claude-sonnet-5'],
 		['openai', 'gpt-5.6-sol'],
@@ -114,10 +122,10 @@ describe('AI model registry', () => {
 
 	test('orders Claude models by capability tier', () => {
 		expect(getAvailableModels('claude')).toEqual([
-			{ value: 'claude-fable-5-1', label: 'Claude Fable 5.1' },
+			{ value: 'claude-fable-5-2', label: 'Claude Fable 5.2' },
 			{ value: 'claude-opus-5-5', label: 'Claude Opus 5.5' },
 			{ value: 'claude-sonnet-5-5', label: 'Claude Sonnet 5.5' },
-			{ value: 'claude-haiku-4-5', label: 'Claude Haiku 4.5' }
+			{ value: 'claude-haiku-5-5', label: 'Claude Haiku 5.5' }
 		]);
 	});
 
@@ -137,8 +145,8 @@ describe('AI model registry', () => {
 		const openaiModels = getAvailableModels('openai');
 
 		expect(openaiModels).toEqual([
-			{ value: 'gpt-6-astra', label: 'GPT-6 Astra' },
-			{ value: 'gpt-6-sol', label: 'GPT-6 Sol' },
+			{ value: 'gpt-6.2-astra', label: 'GPT-6.2 Astra' },
+			{ value: 'gpt-6.2-sol', label: 'GPT-6.2 Sol' },
 			{ value: 'gpt-6-luna', label: 'GPT-6 Luna' }
 		]);
 	});
@@ -175,6 +183,9 @@ describe('AI model registry', () => {
 
 	test('includes current Gemini models in the Google picker list', () => {
 		expect(getAvailableModels('google')).toEqual([
+			{ value: 'gemini-4-carbon', label: 'Gemini 4 Carbon' },
+			{ value: 'gemini-4-neon', label: 'Gemini 4 Neon' },
+			{ value: 'gemini-4-hydrogen', label: 'Gemini 4 Hydrogen' },
 			{ value: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash' },
 			{ value: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash-Lite' }
 		]);
