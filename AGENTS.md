@@ -103,12 +103,20 @@ explicit-only: never start it unless Shawn asks for a release.
   persistence mocks.
 - Prefer fast deterministic tests. Avoid UI snapshots unless unavoidable.
 - Test every Obsidian-facing change in the running Obsidian app, not only in
-  Jest. In Claude Code on Atlas, do this with computer use: run npm run build
-  (this folder is the live plugin in Shawn's vault, so the build replaces the
-  running Nova), reload Nova by turning it off and on in Settings → Community
-  plugins, use the changed feature, and confirm the visible result on screen.
-  Rebuild with npm run build:prod or restore the released build afterwards if
-  the change is not being kept.
+  Jest. In Claude Code on Atlas, do this with computer use or the Obsidian
+  CLI: run npm run build (this folder is the live plugin in Shawn's vault, so
+  the build replaces the running Nova), reload Nova, use the changed feature,
+  and confirm the visible result on screen. Rebuild with npm run build:prod or
+  restore the released build afterwards if the change is not being kept.
+- Without computer use (a Remote Control session has none), use the Obsidian
+  CLI, /Applications/Obsidian.app/Contents/MacOS/obsidian-cli vault=Basecamp,
+  with stdin closed. plugin:reload id=nova reloads Nova. eval runs code in the
+  app, for example choosing a model through the Nova sidebar view, clicking
+  its send button and reading the reply from the sidebar. For a screenshot,
+  run dev:debug on, then dev:cdp method=Page.captureScreenshot, then dev:debug
+  off; dev:screenshot can return a stale frame while Atlas's display sleeps.
+  Send test prompts only while no note is active, so no vault content goes
+  out. If Shawn has Obsidian open, don't change his tabs; ask instead.
 - Every newly added model must be tested through Nova in the running Obsidian
   app with a synthetic prompt and a completed, visible response. Mocked tests
   and direct API calls support this check but do not replace it. Record each
