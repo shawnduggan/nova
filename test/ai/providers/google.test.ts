@@ -125,6 +125,13 @@ describe('GoogleProvider', () => {
 		}
 	);
 
+	test('points to Google AI Studio billing when Google returns 402', async () => {
+		(requestUrl as jest.Mock).mockResolvedValue({ status: 402, json: {} });
+
+		await expect(provider.generateText('Summarize this note.', { model: 'gemini-4-hydrogen' }))
+			.rejects.toThrow('Google API error: 402 (check your Google AI Studio billing)');
+	});
+
 	test('rejects malformed successful responses', async () => {
 		(requestUrl as jest.Mock).mockResolvedValue({
 			status: 200,

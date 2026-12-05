@@ -118,9 +118,11 @@ export class GoogleProvider implements AIProvider {
 					? ' (check the API key in settings)'
 					: response.status === 404
 						? ' (the model may not be available)'
-						: response.status === 429
-							? ' (rate limit exceeded)'
-							: '';
+						: response.status === 402
+							? ' (check your Google AI Studio billing)'
+							: response.status === 429
+								? ' (rate limit exceeded)'
+								: '';
 			Logger.error('Google API request failed', {
 				status: response.status,
 				model
